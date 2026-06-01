@@ -3,6 +3,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const activitySelect = document.getElementById("activity");
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
+  const activityCardColors = [
+    { accent: "#0066cc", bg: "#eef6ff" },
+    { accent: "#2e7d32", bg: "#ecf8ee" },
+    { accent: "#c62828", bg: "#ffefef" },
+    { accent: "#6a1b9a", bg: "#f6effd" },
+    { accent: "#ef6c00", bg: "#fff4e8" },
+    { accent: "#00838f", bg: "#eaf9fb" },
+  ];
 
   // Function to fetch activities from API
   async function fetchActivities() {
@@ -14,9 +22,12 @@ document.addEventListener("DOMContentLoaded", () => {
       activitiesList.innerHTML = "";
 
       // Populate activities list
-      Object.entries(activities).forEach(([name, details]) => {
+      Object.entries(activities).forEach(([name, details], index) => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
+        const colorTheme = activityCardColors[index % activityCardColors.length];
+        activityCard.style.setProperty("--activity-accent", colorTheme.accent);
+        activityCard.style.setProperty("--activity-bg", colorTheme.bg);
 
         const spotsLeft = details.max_participants - details.participants.length;
 
